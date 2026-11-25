@@ -1,0 +1,13 @@
+{
+  "project": "Campus Placement & Skill Intelligence Platform",
+  "language": "Java",
+  "java": 21,
+  "springBoot": "3.5.16",
+  "frontend": "HTML/CSS/Vanilla JavaScript",
+  "defaultDatabase": "H2 file database",
+  "optionalDatabase": "PostgreSQL 16 or MySQL 8.4 via Docker Compose",
+  "files": 67,
+  "security": "Spring Security stateless JWT + ADMIN/STUDENT/RECRUITER RBAC",
+  "deleteStrategy": "Soft delete via deletedAt; application and status history retained",
+  "demoCredentials": "See README_KANNADA.md (local development only)"
+}

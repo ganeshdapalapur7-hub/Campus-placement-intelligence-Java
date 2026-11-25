@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>CampusOS — Placement Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <div class="login-glow"></div>
+  <div class="login-card">
+    <div class="brand login-brand"><div class="brand-mark"><span>c</span><i></i></div><div><strong>campus<span>OS</span></strong><small>PLACEMENT INTELLIGENCE</small></div></div>
+    <div class="login-kicker">SECURE CAMPUS WORKSPACE</div>
+    <h1>Welcome <i>back.</i></h1>
+    <p class="login-subtitle">Sign in to continue to your role-based placement workspace.</p>
+    <form id="loginForm" class="login-form">
+      <label>Email address<input id="loginEmail" type="email" autocomplete="username" placeholder="you@campus.edu" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+      <div class="login-error" id="loginError" role="alert"></div>
+      <button class="btn btn-primary login-submit" type="submit">Sign in to CampusOS <span>→</span></button>
+    </form>
+    <small class="login-footnote">Local demo credentials are listed in README_KANNADA.md. Change seeded passwords before deployment.</small>
+  </div>
+</div>
+<div class="app-shell" id="appShell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark"><span>c</span><i></i></div><div><strong>campus<span>OS</span></strong><small>PLACEMENT INTELLIGENCE</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="main-nav">
+      <button class="nav-link" data-view="my-profile" data-roles="STUDENT"><span class="nav-icon">◉</span>My profile</button>
+      <button class="nav-link" data-view="my-matches" data-roles="STUDENT"><span class="nav-icon">✦</span>Skill matches</button>
+      <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+      <button class="nav-link" data-view="students" data-roles="ADMIN"><span class="nav-icon">♙</span>Students <em id="nav-students">12</em></button>
+      <button class="nav-link" data-view="companies" data-roles="ADMIN,STUDENT,RECRUITER"><span class="nav-icon">▦</span>Companies</button>
+      <button class="nav-link" data-view="drives" data-roles="ADMIN,STUDENT,RECRUITER"><span class="nav-icon">◷</span>Placement drives</button>
+      <button class="nav-link" data-view="applications" data-roles="ADMIN,STUDENT,RECRUITER"><span class="nav-icon">▤</span>Applications</button>
+      <button class="nav-link" data-view="intelligence" data-roles="ADMIN"><span class="nav-icon">✳</span>Skill intelligence <b class="new-tag">NEW</b></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card"><div class="upgrade-icon">✦</div><strong>Build career momentum</strong><p>Turn skill data into a focused placement plan.</p><button data-view="intelligence" data-roles="ADMIN">Explore intelligence <span>↗</span></button></div>
+      <div class="profile-mini"><div class="avatar avatar-violet" id="profileInitials">U</div><div><strong id="profileName">Campus user</strong><small id="profileRole">Signed in</small></div><button class="logout-mini" id="logoutBtn" title="Sign out">↗</button></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="top-left"><button class="mobile-menu" id="menuToggle">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb-title">Overview</strong></div></div>
+      <div class="top-actions"><div class="role-pill" id="rolePill">ROLE</div><div class="live-pill"><span></span> System live</div><div class="top-avatar" id="topAvatar">U</div><button class="btn btn-quiet top-logout" id="topLogout">Sign out</button></div>
+    </header>
+    <div class="content-wrap">
+      <section class="page-head"><div><div class="eyebrow" id="page-eyebrow">MONDAY, YOUR CAMPUS AT A GLANCE</div><h1 id="page-title">Good morning, team <span>✦</span></h1><p id="page-subtitle">Here’s what’s happening across your placement ecosystem.</p></div><div class="head-actions"><button class="btn btn-quiet" id="refreshBtn">↻ <span>Refresh</span></button><button class="btn btn-primary" id="quickAddBtn">＋ <span>Quick action</span></button></div></section>
+
+      <section class="view active" id="view-overview">
+        <div class="hero-strip"><div class="hero-copy"><div class="hero-kicker"><span class="sparkle">✦</span> PLACEMENT SEASON 2026–27</div><h2>Make every student<br><i>career-ready.</i></h2><p>One intelligent workspace for talent, opportunities and outcomes.</p><button class="hero-button" data-view="intelligence" data-roles="ADMIN">Explore skill intelligence <span>↗</span></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core"><span>✦</span><small>SKILL<br>TO ROLE</small></div><div class="float-card float-a"><span class="float-dot lime"></span><div><b>92%</b><small>Profile readiness</small></div></div><div class="float-card float-b"><span class="float-dot violet"></span><div><b>+18%</b><small>Skill alignment</small></div></div><div class="float-node node-a">J</div><div class="float-node node-b">AI</div><div class="float-node node-c">↗</div></div><div class="hero-side-note">INTELLIGENCE<br>THAT MOVES<br>YOU FORWARD <span>↗</span></div></div>
+
+        <div class="section-row"><div><div class="section-kicker">LIVE SNAPSHOT</div><h2>Placement overview</h2></div><div class="period-label">Academic year <b>2026–27</b> <span>⌄</span></div></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Total students</span><span class="metric-icon icon-blue">♙</span></div><div class="metric-value" id="kpi-students">—</div><div class="metric-foot"><span class="trend positive">↗ Active talent pool</span><span class="metric-muted">Profiles</span></div><div class="mini-spark spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Partner companies</span><span class="metric-icon icon-violet">▦</span></div><div class="metric-value" id="kpi-companies">—</div><div class="metric-foot"><span class="trend positive">↗ Employer network</span><span class="metric-muted">Partners</span></div><div class="mini-spark spark-violet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Active drives</span><span class="metric-icon icon-orange">◷</span></div><div class="metric-value" id="kpi-drives">—</div><div class="metric-foot"><span class="trend orange">● Recruiting now</span><span class="metric-muted">Open roles</span></div><div class="mini-spark spark-orange"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card metric-highlight"><div class="metric-top"><span class="metric-label">Offers generated</span><span class="metric-icon icon-lime">✧</span></div><div class="metric-value" id="kpi-offers">—</div><div class="metric-foot"><span class="trend positive">↗ Offers to date</span><span class="metric-muted" id="placement-rate">—% placement</span></div><div class="mini-spark spark-lime"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel funnel-panel"><div class="panel-head"><div><div class="section-kicker">CONVERSION FLOW</div><h3>Application pipeline</h3></div><span class="panel-menu">•••</span></div><p class="panel-desc">How candidates are progressing through the recruitment journey.</p><div class="funnel-body" id="funnelChart"><div class="chart-loading">Loading pipeline…</div></div><div class="funnel-legend"><span><i class="legend-dot dot-blue"></i> Applied</span><span><i class="legend-dot dot-violet"></i> Shortlisted</span><span><i class="legend-dot dot-orange"></i> Interview</span><span><i class="legend-dot dot-lime"></i> Offered</span></div></article>
+          <article class="panel skills-panel"><div class="panel-head"><div><div class="section-kicker">MARKET SIGNALS</div><h3>In-demand skills</h3></div><button class="text-link" data-view="intelligence" data-roles="ADMIN">View insights ↗</button></div><p class="panel-desc">Skills appearing most often in active job requirements.</p><div id="skillBars" class="skill-bars"><div class="chart-loading">Analysing skills…</div></div><div class="insight-note"><span>✦</span><div><b>Make learning strategic</b><small>Use demand trends to guide student upskilling.</small></div></div></article>
+        </div>
+        <div class="section-row lower-row"><div><div class="section-kicker">WHAT’S NEXT</div><h2>Upcoming opportunities</h2></div><button class="text-link" data-view="drives">All placement drives ↗</button></div>
+        <div class="drive-preview-grid" id="drivePreview"><div class="chart-loading">Loading placement drives…</div></div>
+      </section>
+
+      <section class="view" id="view-students"><div class="section-row view-toolbar"><div><div class="section-kicker">TALENT DIRECTORY</div><h2>Student profiles</h2><p class="panel-desc">Manage student records, academic performance and verified skills.</p></div><button class="btn btn-primary" data-modal="student" data-roles="ADMIN">＋ Add student</button></div><div class="panel table-panel"><div class="table-tools"><div class="search-box">⌕ <input id="studentSearch" placeholder="Search by name, email or branch…"></div><span class="table-count" id="studentCount">Loading students</span></div><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>BRANCH</th><th>CGPA</th><th>GRADUATION</th><th>SKILLS</th><th>RESUME SCORE</th><th>STATUS</th><th></th></tr></thead><tbody id="studentsTable"><tr><td colspan="8" class="empty-cell">Loading…</td></tr></tbody></table></div></div></section>
+
+      <section class="view" id="view-my-profile">
+        <div class="section-row view-toolbar"><div><div class="section-kicker">STUDENT WORKSPACE</div><h2>My profile</h2><p class="panel-desc">Update your display name and skills. Academic information is managed by the placement team.</p></div></div>
+        <form id="myProfileForm" class="panel">
+          <div class="modal-fields">
+            <div class="field"><label for="myProfileName">Full name</label><input id="myProfileName" name="name" maxlength="120" required></div>
+            <div class="field"><label for="myProfileEmail">Email</label><input id="myProfileEmail" readonly></div>
+            <div class="field"><label for="myProfileBranch">Branch</label><input id="myProfileBranch" readonly></div>
+            <div class="field"><label for="myProfileCgpa">CGPA</label><input id="myProfileCgpa" readonly></div>
+            <div class="field full"><label for="myProfileSkills">Skills (comma separated)</label><textarea id="myProfileSkills" name="skills" maxlength="1019" required></textarea></div>
+          </div>
+          <div class="modal-actions"><button type="submit" class="btn btn-primary">Save profile</button></div>
+        </form>
+      </section>
+
+      <section class="view" id="view-my-matches">
+        <div class="section-row view-toolbar"><div><div class="section-kicker">PERSONALIZED OPPORTUNITIES</div><h2>Skill matches</h2><p class="panel-desc">See which approved, open drives match your branch, CGPA, and skills.</p></div><button class="btn btn-quiet" id="refreshMatchesBtn">Refresh matches</button></div>
+        <div class="panel"><div id="studentRecommendations" class="recommendations"><div class="empty-state">Loading your skill matches...</div></div></div>
+        <div class="method-note"><span>i</span><div><b>How matching works</b><p>Scores combine skills overlap (65%), CGPA alignment (25%), and branch eligibility (10%). Missing skills appear below each opportunity.</p></div></div>
+      </section>
+
+      <section class="view" id="view-companies"><div class="section-row view-toolbar"><div><div class="section-kicker">EMPLOYER NETWORK</div><h2>Partner companies</h2><p class="panel-desc">Your campus recruitment ecosystem, in one place.</p></div><div class="toolbar-actions"><button class="btn btn-quiet" data-modal="recruiter" data-roles="ADMIN">＋ Recruiter login</button><button class="btn btn-primary" data-modal="company" data-roles="ADMIN">＋ Add company</button></div></div><div class="company-grid" id="companyGrid"><div class="chart-loading">Loading companies…</div></div></section>
+
+      <section class="view" id="view-drives"><div class="section-row view-toolbar"><div><div class="section-kicker">RECRUITMENT CALENDAR</div><h2>Placement drives</h2><p class="panel-desc">Track live openings, eligibility, package and application deadlines.</p></div><button class="btn btn-primary" data-modal="drive" data-roles="ADMIN,RECRUITER">＋ Create drive</button></div><div class="drive-grid" id="driveGrid"><div class="chart-loading">Loading drives…</div></div></section>
+
+      <section class="view" id="view-applications"><div class="section-row view-toolbar"><div><div class="section-kicker">CANDIDATE JOURNEY</div><h2>Application pipeline</h2><p class="panel-desc">A clear view of every application and its current stage.</p></div><div class="toolbar-actions"><button class="btn btn-quiet" data-export-applications data-roles="ADMIN">Export CSV</button><span class="read-only-hint" id="applicationAccessHint">Application access is scoped to your role.</span></div></div><div class="panel table-panel"><div class="table-tools"><div class="search-box">⌕ <input id="applicationSearch" placeholder="Search student, role or company…"></div><span class="table-count" id="applicationCount">Loading applications</span></div><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>ROLE / DRIVE</th><th>COMPANY</th><th>APPLIED ON</th><th>STAGE</th><th>ACTION</th></tr></thead><tbody id="applicationsTable"><tr><td colspan="6" class="empty-cell">Loading…</td></tr></tbody></table></div></div></section>
+
+      <section class="view" id="view-intelligence"><div class="intelligence-hero"><div><div class="hero-kicker"><span class="sparkle">✦</span> EXPLAINABLE MATCH ENGINE</div><h2>Turn skills into<br><i>opportunity.</i></h2><p>See how student capabilities align with live employer demand. Every score comes with a clear skill-gap explanation.</p></div><div class="intelligence-orb"><div class="orb-ring ring-1"></div><div class="orb-ring ring-2"></div><span>✳</span><small>SKILL<br>INTELLIGENCE</small></div></div><div class="metric-grid intelligence-metrics"><article class="metric-card"><div class="metric-top"><span class="metric-label">Students analysed</span><span class="metric-icon icon-blue">♙</span></div><div class="metric-value" id="intel-students">—</div><div class="metric-foot"><span class="trend positive">Profile coverage</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Average resume score</span><span class="metric-icon icon-lime">✧</span></div><div class="metric-value" id="intel-resume">—</div><div class="metric-foot"><span class="trend positive">Readiness indicator</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Demand signals</span><span class="metric-icon icon-violet">⌁</span></div><div class="metric-value" id="intel-skills">—</div><div class="metric-foot"><span class="trend positive">Distinct skill terms</span></div></article></div><div class="dashboard-grid"><article class="panel skills-panel"><div class="panel-head"><div><div class="section-kicker">EMPLOYER DEMAND</div><h3>Skills employers ask for</h3></div></div><p class="panel-desc">Based on skills configured in the current placement drives.</p><div id="intelSkillBars" class="skill-bars"></div></article><article class="panel match-panel"><div class="panel-head"><div><div class="section-kicker">STUDENT MATCHING</div><h3>Explore a student’s fit</h3></div></div><p class="panel-desc">Choose a student to see suitable drives, match scores and missing skills.</p><label class="field-label" for="matchStudent">Student profile</label><select id="matchStudent" class="form-control"><option value="">Select student…</option></select><div id="recommendations" class="recommendations"><div class="empty-state">Select a student to generate explainable recommendations.</div></div></article></div><div class="method-note"><span>ⓘ</span><div><b>How the score works</b><p>Skills overlap (65%) + CGPA alignment (25%) + branch eligibility (10%). A branch-ineligible student receives a 0% match. This is a transparent rule-based MVP, not a trained machine-learning model.</p></div></div></section>
+
+      <footer class="footer"><span>© 2026 CampusOS · Placement Intelligence</span><span>Built for student outcomes <b>✦</b></span></footer>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><div class="section-kicker">WORKSPACE ACTION</div><h3 id="modalTitle">Add record</h3></div><button class="modal-close" id="modalClose">×</button></div><form id="modalForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="btn btn-quiet" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Save record <span>→</span></button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

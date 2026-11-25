@@ -1,0 +1,7 @@
+app:
+  demo-data:
+    enabled: ${APP_DEMO_DATA_ENABLED:false}
+  security:
+    # All secrets and demo credentials must be supplied through the process environment.
+    jwt-secret: ${APP_JWT_SECRET}
+    seed-demo-users: ${APP_SEED_DEMO_USERS:false}

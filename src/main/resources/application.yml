@@ -1,0 +1,49 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+spring:
+  application:
+    name: campus-placement-intelligence
+  datasource:
+    url: jdbc:h2:file:./data/campusdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:false}
+      path: /h2-console
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Kolkata
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+logging:
+  level:
+    in.campusintelligence.platform: INFO
+    org.hibernate.SQL: WARN
+app:
+  demo-data:
+    enabled: ${APP_DEMO_DATA_ENABLED:false}
+  security:
+    jwt-secret: ${APP_JWT_SECRET}
+    jwt-ttl-seconds: ${APP_JWT_TTL_SECONDS:43200}
+    seed-demo-users: ${APP_SEED_DEMO_USERS:false}
+    demo-admin-email: ${APP_DEMO_ADMIN_EMAIL:}
+    demo-admin-password: ${APP_DEMO_ADMIN_PASSWORD:}
+    demo-recruiter-email: ${APP_DEMO_RECRUITER_EMAIL:}
+    demo-recruiter-password: ${APP_DEMO_RECRUITER_PASSWORD:}
+    demo-student-password: ${APP_DEMO_STUDENT_PASSWORD:}
